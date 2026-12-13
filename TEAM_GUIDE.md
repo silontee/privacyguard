@@ -1,6 +1,6 @@
 # PrivacyGuard 팀 협업 가이드
 
-이 문서는 4인 팀이 GitHub로 PrivacyGuard를 함께 개발하기 위한 안내서입니다.
+이 문서는 3인 팀이 GitHub로 PrivacyGuard를 함께 개발하기 위한 안내서입니다.
 각자 맡은 파일만 수정하면 다른 팀원 코드와 충돌하지 않도록 모듈을 나눠 두었습니다.
 
 ---
@@ -9,10 +9,9 @@
 
 | 역할 | 담당 기능 | 담당 파일 |
 |---|---|---|
-| 팀장 | 전체 구조 설계, Streamlit 메인 화면, 디자인, 기능 통합, Merge | `app.py`, `utils/helpers.py`, `assets/style.css`, `.streamlit/config.toml`, `start.bat`, `requirements.txt`, `TEAM_GUIDE.md` |
-| 팀원 A | 얼굴 자동 탐지, 탐지 민감도, 얼굴 영역 여백 | `modules/face_detection.py` |
-| 팀원 B | 모자이크·블러·검은색 마스킹, 수동 영역 지정 | `modules/image_processing.py`, `modules/manual_masking.py` |
-| 팀원 C | 파일 업로드/다운로드, EXIF 제거, ZIP 압축, 테스트, README | `modules/file_manager.py`, `tests/`, `README.md`, `docs/screenshots/` |
+| 팀장 (silontee) | 전체 구조 설계, Streamlit 메인 화면, 디자인, 기능 통합, Merge | `app.py`, `utils/helpers.py`, `assets/style.css`, `.streamlit/config.toml`, `start.bat`, `requirements.txt`, `TEAM_GUIDE.md` |
+| 팀원 1 (appleicon777) | 얼굴 자동 탐지, 탐지 민감도, 얼굴 영역 여백, 모자이크·블러·검은색 마스킹, 수동 영역 지정 | `modules/face_detection.py`, `modules/image_processing.py`, `modules/manual_masking.py` |
+| 팀원 2 (chaeunshin) | 파일 업로드/다운로드, EXIF 제거, ZIP 압축, 테스트, README | `modules/file_manager.py`, `tests/`, `README.md`, `docs/screenshots/` |
 
 ### 모듈 사이의 약속 (함수 이름과 입출력)
 
@@ -44,13 +43,13 @@ app.py는 아래 함수들을 호출합니다. **함수 이름, 인자, 반환 �
 ## 2. 담당별 작업 목록
 
 ### 팀장
-- [ ] 저장소 생성, 기본 뼈대 커밋, 팀원 Collaborator 초대
+- [ ] 저장소 생성, 기본 뼈대 커밋, 팀원 2ollaborator 초대
 - [ ] `main` 브랜치 보호 설정 (PR로만 병합)
 - [ ] 각 팀원 PR 리뷰 후 Merge, 충돌 해결
 - [ ] 통합 후 전체 기능 점검 (아래 체크리스트)
 - 개선 아이디어: 처리 전/후 슬라이더 비교 뷰, 다크 모드, 이미지별 개별 설정
 
-### 팀원 A - 얼굴 탐지 (`modules/face_detection.py`)
+### 팀원 1 - 얼굴 탐지 (`modules/face_detection.py`)
 - [ ] `detect_faces`: 흑백 변환, 히스토그램 평활화, `detectMultiScale` 호출
 - [ ] 큰 이미지 축소 후 탐지, 좌표를 원래 크기로 복원
 - [ ] 민감도(1~10) → `minNeighbors` 변환 (`sensitivity_to_min_neighbors`)
@@ -58,7 +57,7 @@ app.py는 아래 함수들을 호출합니다. **함수 이름, 인자, 반환 �
 - [ ] `draw_boxes`: 원본을 바꾸지 않고 복사본에 사각형 그리기
 - 개선 아이디어: 옆모습 모델(`haarcascade_profileface.xml`) 추가, 겹치는 박스 합치기(NMS)
 
-### 팀원 B - 보호 처리 (`modules/image_processing.py`, `modules/manual_masking.py`)
+### 팀원 1 - 보호 처리 (`modules/image_processing.py`, `modules/manual_masking.py`)
 - [ ] `pixelate`: 축소(INTER_LINEAR) → 확대(INTER_NEAREST)로 모자이크
 - [ ] `gaussian_blur`: 영역 크기에 비례한 홀수 커널, 강도별 세기 조절
 - [ ] `black_mask`, `apply_protection`: 원본 복사 후 모든 박스에 적용, 범위 밖 박스 무시
@@ -66,7 +65,7 @@ app.py는 아래 함수들을 호출합니다. **함수 이름, 인자, 반환 �
 - [ ] `undo_last_region`, `clear_regions`
 - 개선 아이디어: 원형(타원) 마스킹, 이모지/스티커 덮기, 영역별로 다른 처리 방식
 
-### 팀원 C - 파일 처리, 테스트, 문서 (`modules/file_manager.py`, `tests/`, `README.md`)
+### 팀원 2 - 파일 처리, 테스트, 문서 (`modules/file_manager.py`, `tests/`, `README.md`)
 - [ ] `load_image`: 손상 파일 → `ImageLoadError`, EXIF 회전 적용, 흑백/투명 PNG → RGB
 - [ ] `encode_image`: 원본 해상도 유지, EXIF 제거, 확장자별 저장 포맷
 - [ ] `make_output_filename`: `_protected` 붙여 원본 덮어쓰기 방지
@@ -79,7 +78,7 @@ app.py는 아래 함수들을 호출합니다. **함수 이름, 인자, 반환 �
 
 ## 3. 기능별 핵심 코드 설명
 
-### 얼굴 탐지 (팀원 A)
+### 얼굴 탐지 (팀원 1)
 ```python
 gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
 gray = cv2.equalizeHist(gray)                      # 조명 차이 완화
@@ -92,7 +91,7 @@ faces = load_face_cascade().detectMultiScale(
 ```
 `lru_cache`로 모델 파일을 한 번만 읽어 재사용합니다.
 
-### 모자이크 / 블러 (팀원 B)
+### 모자이크 / 블러 (팀원 1)
 ```python
 small = cv2.resize(region, (blocks, rows), interpolation=cv2.INTER_LINEAR)   # 축소
 mosaic = cv2.resize(small, (w, h), interpolation=cv2.INTER_NEAREST)          # 계단 모양 확대
@@ -102,11 +101,11 @@ blurred = cv2.GaussianBlur(region, (kernel, kernel), 0)
 ```
 `apply_protection`은 `image_bgr.copy()`로 시작하므로 원본이 바뀌지 않습니다.
 
-### 수동 영역 (팀원 B)
+### 수동 영역 (팀원 1)
 리스트를 직접 수정하지 않고 **새 리스트를 반환**하는 순수 함수입니다.
 그래서 Streamlit 없이 pytest로 바로 검사할 수 있고, 저장 위치(`st.session_state`)는 app.py가 정합니다.
 
-### 파일 처리 (팀원 C)
+### 파일 처리 (팀원 2)
 ```python
 with Image.open(io.BytesIO(data)) as pil_image:
     pil_image.load()                               # 실제로 읽어 봐야 손상 여부를 알 수 있음
@@ -144,9 +143,9 @@ Image.fromarray(rgb).save(buffer, format=pil_format)  # 픽셀만으로 새로 �
 ```powershell
 git checkout main
 git pull origin main
-git checkout -b feature/face-detection     # 팀원 A
-git checkout -b feature/image-processing   # 팀원 B
-git checkout -b feature/file-manager       # 팀원 C
+git checkout -b feature/face-detection     # 팀원 1
+git checkout -b feature/image-processing   # 팀원 1
+git checkout -b feature/file-manager       # 팀원 2
 ```
 
 ### 4.3 작업 → 커밋 → Push
@@ -176,7 +175,7 @@ git push -u origin feature/face-detection
 2. base: `main` ← compare: `feature/...` 인지 확인합니다.
 3. 제목과 설명을 작성합니다.
    ```
-   제목: [팀원A] 얼굴 자동 탐지 기능 구현
+   제목: [팀원1] 얼굴 자동 탐지 기능 구현
 
    ## 작업 내용
    - Haar Cascade 얼굴 탐지
@@ -208,8 +207,8 @@ git push -u origin feature/face-detection
    git checkout feature/내브랜치
    git merge main
    ```
-5. **권장 병합 순서**: 팀원 A → 팀원 B → 팀원 C
-   (팀원 C의 테스트가 A, B의 기능을 함께 검사하기 때문)
+5. **권장 병합 순서**: 팀원 1의 PR → 팀원 2의 PR
+   (팀원 2의 테스트가 팀원 1의 기능을 함께 검사하기 때문)
 
 ### 4.7 충돌(conflict)이 났을 때
 같은 파일의 같은 줄을 두 사람이 고치면 충돌이 납니다. VSCode에서 충돌 파일을 열면
@@ -250,7 +249,7 @@ git push
 - [ ] `requirements.txt` 버전이 실제 설치 버전과 같다
 
 ### 문서
-- [ ] README의 팀원 이름과 역할을 채웠다
+- [ ] README의 팀원 이름과 역할이 맞는지 확인했다
 - [ ] README 실행 화면 스크린샷이 최신이다
 - [ ] 참고 자료 링크가 모두 열린다
 - [ ] LICENSE 파일이 있다

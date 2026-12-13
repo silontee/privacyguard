@@ -1,5 +1,5 @@
 """
-얼굴 자동 탐지 모듈 (담당: 팀원 A)
+얼굴 자동 탐지 모듈 (담당: 팀원 1)
 
 OpenCV에 기본 포함된 Haar Cascade 모델로 이미지 속 얼굴 위치를 찾는다.
 좌표 형식: 모든 박스는 (x, y, w, h) 튜플이다.
@@ -22,7 +22,7 @@ def detect_faces(image_bgr: np.ndarray, sensitivity: int = SENSITIVITY_DEFAULT) 
     """
     이미지에서 얼굴을 찾아 (x, y, w, h) 리스트로 반환한다. 얼굴이 없으면 빈 리스트.
 
-    TODO(팀원 A):
+    TODO(팀원 1):
         1. cv2.CascadeClassifier(cv2.data.haarcascades + CASCADE_FILE) 로 모델 불러오기
         2. 흑백 변환 + 히스토그램 평활화
         3. detectMultiScale 로 탐지 (민감도 -> minNeighbors 변환)
@@ -35,7 +35,7 @@ def expand_box(box: tuple[int, int, int, int], margin_percent: float, image_shap
     """
     박스를 상하좌우로 margin_percent(%)만큼 넓힌다.
 
-    TODO(팀원 A): 여백 적용 + 이미지 밖으로 나가지 않게 자르기
+    TODO(팀원 1): 여백 적용 + 이미지 밖으로 나가지 않게 자르기
     """
     return box
 
